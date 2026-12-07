@@ -1,0 +1,30 @@
+SWEAT ANTI-CHEAT - CONFIGURARE SUPABASE
+
+IMPORTANT
+Fisierul assets/supabase-config.js este deja inclus. Valorile din el sunt sabloane, nu cheile proiectului tau.
+Nu pot completa automat URL-ul si cheia reala deoarece sunt unice pentru proiectul tau Supabase.
+
+1. Intra in Supabase si deschide proiectul Sweat Anti-Cheat.
+2. Deschide Project Settings -> API (sau API Keys, in functie de interfata).
+3. Copiaza Project URL.
+4. Copiaza cheia publica Publishable key (sau cheia anon legacy, daca proiectul tau afiseaza aceasta varianta).
+5. Deschide assets/supabase-config.js si inlocuieste cele doua valori intre ghilimele:
+
+export const SUPABASE_URL = 'https://YOUR-PROJECT-REF.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+
+Exemplu de forma (NU folosi aceste valori ca date reale):
+export const SUPABASE_URL = 'https://abcdefghijklmnop.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xxxxxxxxxxxxxxxxx';
+
+6. Salveaza fisierul.
+7. In Supabase -> SQL Editor, deschide supabase/schema.sql, copiaza tot continutul si apasa Run.
+8. In Supabase -> Authentication -> URL Configuration, adauga adresa site-ului GitHub Pages la Site URL si Redirect URLs.
+
+SIGURANTA
+- Publishable/anon key este destinata frontend-ului. Protectia datelor se face prin Row Level Security (RLS).
+- NU pune niciodata service_role, secret key, parola bazei de date sau tokenuri private in acest fisier.
+- Nu trimite nimanui parola bazei de date sau cheile secrete.
+- Nu publica fisiere .env cu secrete.
+
+Daca nu gasesti Project URL sau Publishable key, trimite o captura din Project Settings -> API/API Keys, dar acopera orice cheie marcata secret sau service_role.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171815">
+  <meta name="description" content="Panoul de administrare Sweat Anti-Cheat."><title>Control Sweat Studios - Sweat Anti-Cheat</title>
+  <link rel="icon" href="./assets/brand-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+</head>
+<body class="app-page">
+  <div class="app-frame">
+    <aside class="app-sidebar">
+      <a class="brand sidebar-brand" href="./index.html"><span class="brand-mark">S</span><span class="brand-text"><strong>SWEAT AC</strong><small>POWERED BY SWEAT STUDIOS</small></span></a>
+      <div class="sidebar-label">ADMINISTRARE</div>
+      <nav class="side-nav"><a class="side-link is-active" href="./admin.html"><span class="side-icon">01</span>Prezentare</a><a class="side-link" href="#utilizatori"><span class="side-icon">02</span>Utilizatori</a><a class="side-link" href="#pinuri"><span class="side-icon">03</span>Coduri PIN</a><a class="side-link" href="#beneficii"><span class="side-icon">04</span>Planuri si bonusuri</a><a class="side-link" href="#rapoarte"><span class="side-icon">05</span>Rapoarte</a></nav>
+      <div class="sidebar-divider"></div><div class="sidebar-label">CONT</div><nav class="side-nav"><a class="side-link" href="./dashboard.html"><span class="side-icon">06</span>Panoul meu</a><a class="side-link" href="./index.html"><span class="side-icon">07</span>Pagina principala</a></nav>
+      <div class="sidebar-bottom"><span class="sidebar-build">OWNER AREA / PREVIEW</span><span>POWERED BY <b>SWEAT STUDIOS</b></span></div>
+    </aside>
+    <main class="app-main">
+      <header class="app-topbar"><div><span class="breadcrumb">SWEAT AC</span><span class="breadcrumb-sep">/</span><strong>CONTROL CENTER</strong></div><div class="topbar-account"><span class="account-avatar owner-avatar">S</span><span><b data-admin-name>Owner</b><small>Control Sweat Studios</small></span><button class="icon-button" type="button" data-logout title="Deconectare">IESI</button></div></header>
+      <div class="app-content">
+        <div class="demo-alert" data-admin-demo hidden><strong>PANOU DEMO</strong><span>Acesta este doar aspectul panoului. Functiile de administrare se activeaza dupa conectarea backend-ului.</span></div>
+        <section class="page-title-row"><div><p class="eyebrow">SWEAT STUDIOS / ADMINISTRARE</p><h1>Control Center.</h1><p>Gestioneaza utilizatorii, accesul si activitatea platformei.</p></div><span class="status status-owner"><i></i> OWNER AREA</span></section>
+        <section class="admin-summary-grid"><article class="summary-tile panel"><small>UTILIZATORI</small><strong data-user-count>--</strong><span>Conturi inregistrate</span></article><article class="summary-tile panel"><small>PIN-URI ACTIVE</small><strong>--</strong><span>Generator in dezvoltare</span></article><article class="summary-tile panel"><small>PLANURI PLUS</small><strong>--</strong><span>Beneficii active</span></article><article class="summary-tile panel"><small>RAPOARTE</small><strong>--</strong><span>Verificari finalizate</span></article></section>
+        <section class="admin-main-grid">
+          <article class="admin-panel panel" id="utilizatori"><div class="dash-panel-head"><div><p class="eyebrow">CONTURI</p><h2>Utilizatori</h2></div><span class="panel-code">01</span></div><div class="admin-placeholder"><strong>Lista utilizatorilor va aparea aici.</strong><p>Cautarea si administrarea conturilor vor fi conectate prin functii securizate pe server.</p><div class="search-placeholder">Cauta dupa nume sau email <span>IN CURAND</span></div></div></article>
+          <article class="admin-panel panel" id="beneficii"><div class="dash-panel-head"><div><p class="eyebrow">ACCES PREMIUM</p><h2>Planuri si bonusuri</h2></div><span class="panel-code">02</span></div><div class="bonus-preview"><div class="bonus-row"><span><b>FREE</b><small>Plan standard</small></span><strong>1 PIN / ZI</strong></div><div class="bonus-row"><span><b>SWEAT AC+</b><small>Beneficiu temporar</small></span><strong>5 PIN-URI / ZI</strong></div><p>Owner-ul va putea acorda un plan pentru o perioada stabilita. Expirarea se va calcula automat pe server.</p><button class="button button-disabled" disabled>Administrare bonusuri in curand</button></div></article>
+        </section>
+        <section class="admin-panel panel admin-wide" id="pinuri"><div class="dash-panel-head"><div><p class="eyebrow">ACCES</p><h2>PIN Manager</h2></div><span class="panel-code">03</span></div><div class="admin-placeholder"><strong>Generatorul si istoricul PIN-urilor nu sunt active.</strong><p>Codurile vor fi create, validate si marcate ca folosite prin operatii pe server. Astfel, limita zilnica nu poate fi ocolita din browser.</p></div></section>
+        <section class="admin-panel panel admin-wide" id="rapoarte"><div class="dash-panel-head"><div><p class="eyebrow">VERIFICARI</p><h2>Rapoarte si jurnal</h2></div><span class="panel-code">04</span></div><div class="admin-placeholder"><strong>Nu exista date de afisat inca.</strong><p>Rapoartele vor contine doar rezultatele necesare, fara colectarea fisierelor personale ale utilizatorilor.</p></div></section>
+        <footer class="app-footer"><span>SWEAT ANTI-CHEAT / POWERED BY SWEAT STUDIOS</span><span>ACCES ADMINISTRATIV PROTEJAT</span></footer>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="./assets/app.js"></script><script type="module" src="./assets/admin.js"></script>
+</body>
+</html>

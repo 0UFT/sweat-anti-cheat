@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171815">
+  <meta name="description" content="Conecteaza-te la Sweat Anti-Cheat."><title>Conectare - Sweat Anti-Cheat</title>
+  <link rel="icon" href="./assets/brand-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header shell"><a class="brand" href="./index.html"><span class="brand-mark">S</span><span class="brand-text"><strong>SWEAT AC</strong><small>POWERED BY SWEAT STUDIOS</small></span></a><a class="back-link" href="./index.html">&larr; Inapoi la site</a></header>
+  <main class="auth-main auth-main-login shell">
+    <div class="auth-intro"><p class="eyebrow">BINE AI REVENIT</p><h1>Continua de<br><span>unde ai ramas.</span></h1><p class="auth-lead">Conecteaza-te pentru a vedea PIN-urile, rapoartele si setarile contului tau.</p><div class="auth-side-stat"><span class="status status-ready"><i></i> ACCES PERSONAL</span><p>Conturile sunt separate. Informatiile tale sunt vizibile doar in functie de permisiunile contului.</p></div><div class="auth-note"><span class="note-mark">S</span><span><strong>SWEAT ANTI-CHEAT</strong><small>POWERED BY SWEAT STUDIOS</small></span></div></div>
+    <section class="auth-panel panel panel-edge">
+      <div class="panel-kicker"><span class="live-indicator"></span> CONECTARE <span class="panel-kicker-right">ACCES CONT</span></div>
+      <div class="auth-panel-body"><div class="auth-title"><p class="eyebrow">CONT EXISTENT</p><h2>Conecteaza-te</h2><p>Introdu adresa de email si parola.</p></div>
+        <form class="form-stack" data-auth-form data-mode="login" novalidate>
+          <div class="field"><label for="email">Adresa de email</label><input id="email" name="email" type="email" placeholder="nume@exemplu.com" autocomplete="email" maxlength="254" required></div>
+          <div class="field"><div class="field-label-row"><label for="password">Parola</label><button class="text-action" type="button" data-reset-password>AI UITAT PAROLA?</button></div><div class="input-action"><input id="password" name="password" type="password" placeholder="Parola contului" autocomplete="current-password" required><button type="button" class="text-action" data-toggle-password="password">ARATA</button></div></div>
+          <div class="form-message" data-message role="status" aria-live="polite" hidden></div>
+          <button class="button button-primary button-submit" type="submit"><span>Conecteaza-te</span><b aria-hidden="true">&#8594;</b></button>
+        </form>
+        <div class="auth-switch">Nu ai inca un cont? <a href="./register.html">Creeaza unul</a></div>
+      </div>
+      <div class="auth-panel-foot"><span>SESIUNE SECURIZATA</span><span>SWEAT STUDIOS</span></div>
+    </section>
+  </main>
+  <footer class="auth-footer shell"><span>SWEAT ANTI-CHEAT / POWERED BY SWEAT STUDIOS</span><span>CONTURI SI RAPOARTE PRIVATE</span></footer>
+  <script type="module" src="./assets/auth.js"></script><script type="module" src="./assets/app.js"></script>
+</body>
+</html>
