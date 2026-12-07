@@ -1,1 +1,0 @@
-# sweat-anti-cheat
