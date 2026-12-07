@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>Admin Panel Preview | Sweat Anti-Cheat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body class="admin-body">
+  <div class="ambient ambient-one"></div>
+  <header class="topbar wrap admin-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span><span class="brand-copy"><strong>SWEAT<span>AC</span></strong><small>BY SWEAT STUDIOS</small></span></a>
+    <a class="back-link" href="index.html">← Back to website</a>
+  </header>
+  <main class="admin-wrap wrap">
+    <div class="admin-heading"><div><div class="eyebrow"><span class="status-dot"></span> SWEAT STUDIOS / CONTROL CENTER</div><h1>Admin <span>panel.</span></h1><p>Manage verification codes and review scan reports.</p></div><div class="preview-label">FRONTEND PREVIEW</div></div>
+    <div class="notice-banner"><span class="notice-icon">i</span><div><strong>Backend not connected yet</strong><p>This is the visual starting point only. Sign-in, PIN generation and reports will stay unavailable until Supabase authentication, database rules and server-side PIN logic are configured.</p></div></div>
+
+    <section class="admin-grid">
+      <article class="panel-card login-card">
+        <div class="panel-card-heading"><div><span class="panel-kicker">ADMIN ACCESS</span><h2>Sign in</h2></div><div class="lock-icon">⌑</div></div>
+        <p class="muted-copy">Administrator authentication will be connected to Supabase Auth.</p>
+        <form id="previewLoginForm">
+          <label for="email">Email address</label>
+          <input id="email" type="email" placeholder="admin@example.com" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Your password" autocomplete="current-password" required>
+          <button class="button button-primary full-button" type="submit">Preview sign-in <span>→</span></button>
+        </form>
+        <div class="form-footnote"><span>◈</span> Preview only — no credentials are sent or stored.</div>
+      </article>
+      <article class="panel-card status-card">
+        <span class="panel-kicker">SYSTEM STATUS</span>
+        <div class="status-row"><span class="status-orb status-orb-muted"></span><div><strong>Database</strong><small>Not connected</small></div><span class="status-text">SETUP REQUIRED</span></div>
+        <div class="status-row"><span class="status-orb status-orb-muted"></span><div><strong>PIN service</strong><small>Not configured</small></div><span class="status-text">SETUP REQUIRED</span></div>
+        <div class="status-row"><span class="status-orb status-orb-muted"></span><div><strong>Desktop app</strong><small>Not connected</small></div><span class="status-text">IN DEVELOPMENT</span></div>
+        <div class="status-card-footer"><span>POWERED BY</span><strong>SWEAT STUDIOS</strong></div>
+      </article>
+    </section>
+
+    <section class="panel-card table-panel">
+      <div class="panel-card-heading table-heading"><div><span class="panel-kicker">VERIFICATION DATABASE</span><h2>PIN records</h2></div><span class="preview-label">NO REAL DATA</span></div>
+      <div class="table-toolbar"><div class="search-wrap"><span>⌕</span><input id="pinSearch" type="search" placeholder="Search PIN records (preview only)" disabled></div><button class="button button-disabled" disabled>＋ Generate PIN</button></div>
+      <div class="empty-state"><div class="empty-icon">⌗</div><h3>Your PIN records will appear here</h3><p>After the backend is connected, this table will show creation time, expiry, usage status and scan report availability.</p></div>
+      <div class="table-footnote">This preview contains no generated PINs, user records or scan results.</div>
+    </section>
+    <div class="admin-footer"><span>SWEAT ANTI-CHEAT</span><span>POWERED BY SWEAT STUDIOS</span></div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
