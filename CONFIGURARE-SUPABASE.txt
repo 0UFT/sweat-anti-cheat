@@ -1,0 +1,34 @@
+CONFIGURARE SUPABASE - SWEAT ANTI-CHEAT
+
+Am completat deja in assets/supabase-config.js:
+- Project URL
+- Publishable Key
+
+NU modifica aceste valori daca sunt cele ale proiectului tau.
+NU adauga niciodata Secret Key / service_role sau parola bazei de date in site ori in GitHub.
+
+PASUL 1 - Baza de date
+1. Deschide proiectul tau Supabase.
+2. Intra in SQL Editor.
+3. Apasa New Query.
+4. Deschide fisierul supabase/schema.sql din acest proiect.
+5. Copiaza tot continutul, lipeste in SQL Editor si apasa Run.
+
+PASUL 2 - URL-uri pentru autentificare
+1. In Supabase, deschide Authentication -> URL Configuration.
+2. La Site URL pune adresa GitHub Pages a site-ului tau.
+3. La Redirect URLs adauga adresa paginii login.html de pe GitHub Pages.
+4. Salveaza modificarile.
+
+PASUL 3 - Owner
+1. Creeaza-ti contul prin pagina register.html.
+2. Dupa ce contul apare in Authentication -> Users si profilul a fost creat,
+   deschide SQL Editor si ruleaza comanda de mai jos, inlocuind emailul:
+
+UPDATE public.profiles
+SET role = 'owner'
+WHERE lower(email) = lower('EMAILUL_TAU');
+
+NOTA
+Schema SQL activeaza Row Level Security si nu permite modificarea rolurilor de catre utilizatorii obisnuiti.
+PIN Manager, bonusurile si scanarea nu sunt inca implementate complet.
