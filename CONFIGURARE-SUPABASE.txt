@@ -1,9 +1,0 @@
-1. Deschide Supabase -> Project Settings -> API.
-2. Copiaza Project URL si Publishable Key.
-3. Editeaza assets/supabase-config.js si inlocuieste valorile demonstrative.
-4. Deschide SQL Editor si ruleaza supabase/schema.sql.
-5. In Authentication -> URL Configuration adauga URL-ul GitHub Pages la Redirect URLs.
-6. Creeaza-ti contul pe site, apoi acorda rolul owner din SQL Editor folosind comanda din README.md.
-
-Nu pune service_role / Secret Key in GitHub.
-PIN Manager, bonusurile si scannerul vor fi activate ulterior prin functii server-side securizate.
