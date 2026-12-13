@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a16">
+  <title>Control Center | Sweat Anti-Cheat</title>
+  <link rel="stylesheet" href="./admin.css?v=20261213-pins-v1">
+  <script type="module" src="./assets/app.js?v=20261213-maintenance-v1"></script>
+  <script type="module" src="./assets/admin.js?v=20261213-maintenance-v1" id="admin-module"></script>
+  <script>
+    // Afiseaza un mesaj vizibil daca modulul sau un import nu se poate incarca.
+    window.addEventListener('error', function (event) {
+      var target = event.target;
+      if (target && target.id === 'admin-module') {
+        var box = document.querySelector('[data-module-error]');
+        if (box) {
+          box.hidden = false;
+          box.textContent = 'Nu s-a putut incarca modulul Control Center. Verifica daca fisierul assets/admin.js exista in repository si apoi reincarca pagina cu Ctrl + Shift + R.';
+        }
+      }
+    }, true);
+    window.addEventListener('unhandledrejection', function () {
+      var box = document.querySelector('[data-module-error]');
+      if (box && box.hidden) {
+        box.hidden = false;
+        box.textContent = 'A aparut o eroare la pornirea Control Center. Reincarca pagina. Daca problema continua, trimite captura cu mesajul afisat.';
+      }
+    });
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Sweat Anti-Cheat - Acasa">
+        <span class="brand-cube">S</span>
+        <span class="brand-copy"><strong>SWEAT AC</strong><small>POWERED BY SWEAT STUDIOS</small></span>
+      </a>
+      <nav class="topnav" aria-label="Navigare principala">
+        <a href="./dashboard.html">Panoul meu</a>
+        <a class="current" href="./admin.html" aria-current="page">Control Center</a>
+        <a href="./scanner.html">File Scanner</a>
+        <button class="button button-quiet button-small" type="button" data-signout>IESIRE</button>
+      </nav>
+    </div>
+  </header>
+  <div class="pixel-line" aria-hidden="true"></div>
+
+  <main class="wrap page">
+    <section class="intro">
+      <p class="kicker">SWEAT STUDIOS / ADMINISTRATOR</p>
+      <h1>CONTROL CENTER</h1>
+      <p class="intro-copy">Gestioneaza utilizatorii, bonusurile si activitatea Sweat Anti-Cheat.</p>
+    </section>
+
+    <section class="access-panel" aria-live="polite">
+      <div class="access-indicator" aria-hidden="true"></div>
+      <div class="access-copy">
+        <strong>VERIFICARE ACCES</strong>
+        <p data-admin-status>Se verifica sesiunea si permisiunile contului...</p>
+      </div>
+      <span class="tag tag-wait" data-access-tag>SE VERIFICA</span>
+    </section>
+
+    <div class="notice notice-error" data-module-error hidden role="alert"></div>
+    <div class="notice notice-error" data-admin-error hidden role="alert"></div>
+    <div class="notice notice-warn" data-admin-warning hidden role="status"></div>
+
+    <section class="panel locked-panel" data-admin-locked hidden>
+      <div class="panel-heading"><h2>ACCES RESTRICTIONAT</h2><span class="tag tag-off">PRIVAT</span></div>
+      <div class="panel-content">
+        <p>Contul conectat nu are rol de Owner sau Admin. Daca rolul a fost schimbat recent, iesi din cont si conecteaza-te din nou.</p>
+        <div class="button-row">
+          <a class="button button-primary" href="./dashboard.html">INAPOI LA PANOU</a>
+          <a class="button button-quiet" href="./login.html">CONECTARE</a>
+        </div>
+      </div>
+    </section>
+
+    <div data-admin-content hidden>
+      <section class="welcome-strip">
+        <div>
+          <p class="kicker">SESIUNE ADMINISTRATOR</p>
+          <h2>Bine ai revenit, <span data-admin-name>Administrator</span>.</h2>
+          <p>Ai acces la instrumentele de administrare permise rolului tau.</p>
+        </div>
+        <span class="tag tag-owner" data-owner-badge>OWNER</span>
+      </section>
+
+      <section class="panel section-panel maintenance-admin-panel" data-owner-maintenance hidden>
+        <div class="panel-heading"><h2>MENTENANTA SITE</h2><span class="tag" data-maintenance-status>SE VERIFICA</span></div>
+        <div class="panel-content">
+          <p class="muted">Cand activezi mentenanta, toate paginile publice si panourile utilizatorilor vor afisa pagina de mentenanta. Owner-ul ramane cu acces pentru a o dezactiva.</p>
+          <div class="maintenance-current-state" data-maintenance-state aria-live="polite">Se verifica starea actuala...</div>
+          <div class="field maintenance-message-field">
+            <label for="maintenance-message">MESAJ AFISAT VIZITATORILOR</label>
+            <textarea id="maintenance-message" data-maintenance-message maxlength="240" rows="3" placeholder="Sweat Anti-Cheat este temporar in mentenanta. Revenim in curand.">Sweat Anti-Cheat este temporar in mentenanta. Revenim in curand.</textarea>
+            <small class="muted">Maximum 240 de caractere. Mesajul este afisat pe toate paginile in timpul mentenantei.</small>
+          </div>
+          <div class="maintenance-actions">
+            <button class="button button-danger" type="button" data-maintenance-enable>ACTIVEAZA MENTENANTA</button>
+            <button class="button button-primary" type="button" data-maintenance-disable disabled>DEZACTIVEAZA MENTENANTA</button>
+          </div>
+          <p class="maintenance-feedback" data-maintenance-feedback role="status" aria-live="polite">Doar Owner poate schimba starea mentenantei.</p>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Statistici platforma">
+        <article class="stat-box"><span>CONTURI</span><strong data-admin-users>—</strong><small>Total profiluri vizibile</small></article>
+        <article class="stat-box"><span>PIN-URI</span><strong data-admin-pins>—</strong><small>PIN-uri inregistrate</small></article>
+        <article class="stat-box"><span>SCANARI FISIERE</span><strong data-admin-file-scans>—</strong><small>Rapoarte File Scanner</small></article>
+      </section>
+
+      <section class="panel section-panel">
+        <div class="panel-heading"><h2>ACORDA BONUS</h2><span class="tag tag-owner" data-owner-label>OWNER</span></div>
+        <div class="panel-content">
+          <p class="muted">Cauta utilizatorul dupa email. Poti acorda un bonus temporar sau permanent.</p>
+          <div data-owner-tools hidden>
+            <form class="bonus-form" data-bonus-form>
+              <div class="field">
+                <label for="bonus-email">EMAIL UTILIZATOR</label>
+                <input id="bonus-email" name="email" type="email" placeholder="utilizator@gmail.com" required autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="bonus-type">TIP BONUS</label>
+                <select id="bonus-type" name="bonus_type" required>
+                  <option value="sweat_plus">SweatAC+ — 5 PIN-uri/zi + File Scanner</option>
+                  <option value="pin_boost">PIN Boost — +5 PIN-uri/zi</option>
+                  <option value="pin_unlimited">PIN-uri nelimitate/zi</option>
+                  <option value="scanner_access">File Scanner — acces separat</option>
+                  <option value="scanner_boost">Scanner Boost — +5 scanari/zi</option>
+                  <option value="scan_unlimited">Scanari nelimitate/zi*</option>
+                  <option value="beta_access">Acces la functii beta</option>
+                </select>
+              </div>
+              <div class="field check-field">
+                <label class="check-label"><input type="checkbox" name="permanent" data-permanent> BONUS PERMANENT</label>
+                <small>Bonusul nu expira automat. Il poti revoca manual.</small>
+              </div>
+              <div class="duration-row" data-duration-row>
+                <div class="field">
+                  <label for="bonus-amount">DURATA</label>
+                  <input id="bonus-amount" name="duration_amount" type="number" min="1" max="87600" value="3" required>
+                </div>
+                <div class="field">
+                  <label for="bonus-unit">UNITATE</label>
+                  <select id="bonus-unit" name="duration_unit">
+                    <option value="hours">Ore</option>
+                    <option value="days" selected>Zile</option>
+                    <option value="weeks">Saptamani</option>
+                    <option value="months">Luni</option>
+                    <option value="years">Ani</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field full-field">
+                <label for="bonus-note">NOTA (OPTIONAL)</label>
+                <input id="bonus-note" name="note" type="text" maxlength="180" placeholder="Ex: recompensa event / parteneriat">
+              </div>
+              <div class="form-actions full-field">
+                <button class="button button-primary" type="submit" data-grant-bonus>ACORDA BONUS</button>
+                <p class="form-message" data-bonus-message aria-live="polite">Doar Owner poate acorda sau revoca bonusuri.</p>
+              </div>
+            </form>
+          </div>
+          <div class="notice notice-warn" data-owner-only-message hidden>Doar Owner poate acorda sau revoca bonusuri. Administratorii pot consulta informatiile permise.</div>
+        </div>
+      </section>
+
+      <section class="panel section-panel">
+        <div class="panel-heading"><h2>BONUSURI ACORDATE</h2><span class="tag">ISTORIC</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>UTILIZATOR</th><th>BONUS</th><th>EXPIRA</th><th>STATUS</th><th>ACTIUNE</th></tr></thead>
+            <tbody data-bonus-table><tr><td colspan="5">Se incarca istoricul...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel section-panel">
+        <div class="panel-heading"><h2>CONTURI RECENTE</h2><span class="tag">VIZUALIZARE</span></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>NUME</th><th>EMAIL</th><th>ROL</th><th>CREAT LA</th></tr></thead>
+            <tbody data-user-table><tr><td colspan="4">Se incarca utilizatorii...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel section-panel" id="admin-pins">
+        <div class="panel-heading"><h2>TOATE PIN-URILE SI RAPOARTELE</h2><span class="tag" data-admin-pin-total>0 PIN-URI</span></div>
+        <div class="panel-content">
+          <p class="muted">Owner si Admin pot consulta PIN-urile tuturor utilizatorilor. Selecteaza un PIN pentru a vedea istoricul si rapoartele asociate.</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>UTILIZATOR</th><th>PIN</th><th>STATUS</th><th>CREAT LA</th><th>ACTIUNE</th></tr></thead>
+              <tbody data-admin-pin-table><tr><td colspan="5">Se incarca PIN-urile...</td></tr></tbody>
+            </table>
+          </div>
+          <div class="form-actions" style="margin-top:14px"><button class="button button-quiet button-small" type="button" data-admin-pin-load-more hidden>INCARCA MAI MULTE PIN-URI</button></div>
+        </div>
+      </section>
+
+      <section class="panel section-panel" data-admin-pin-detail hidden>
+        <div class="panel-heading"><h2>DETALII PIN SELECTAT</h2><button class="button button-quiet button-small" type="button" data-admin-close-pin>INCHIDE</button></div>
+        <div class="panel-content">
+          <div class="admin-pin-detail-grid">
+            <div><small>COD PIN</small><strong data-admin-pin-code>******</strong></div>
+            <div><small>UTILIZATOR</small><strong data-admin-pin-user>—</strong></div>
+            <div><small>STATUS</small><strong data-admin-pin-status>—</strong></div>
+            <div><small>CREAT LA</small><strong data-admin-pin-created>—</strong></div>
+            <div><small>FOLOSIT LA</small><strong data-admin-pin-used>—</strong></div>
+            <div><small>EXPIRA</small><strong data-admin-pin-expires>Fara expirare</strong></div>
+          </div>
+          <div class="admin-pin-reports-head"><div><h3>RAPOARTE ASOCIATE</h3><p class="muted">Toate scanarile pornite cu acest PIN.</p></div><span class="tag" data-admin-pin-report-total>0 RAPOARTE</span></div>
+          <div class="admin-pin-report-list" data-admin-pin-reports><div class="empty-state">Selecteaza un PIN din lista.</div></div>
+          <div class="form-actions" style="margin-top:14px"><button class="button button-quiet button-small" type="button" data-admin-pin-report-load-more hidden>INCARCA MAI MULTE RAPOARTE</button></div>
+        </div>
+      </section>
+
+      <section class="panel section-panel">
+        <div class="panel-heading"><h2>FILE SCANNER</h2><span class="tag tag-warn">SETARE SEPARATA</span></div>
+        <div class="panel-content">
+          <p class="muted">Aici vezi numarul rapoartelor de scanare. Verificarea reala a fisierelor ramane oprita pana cand este configurat un furnizor de scanare compatibil si aprobat.</p>
+          <a class="button button-quiet" href="./scanner.html">DESCHIDE FILE SCANNER</a>
+        </div>
+      </section>
+      <p class="footnote">* Limitele furnizorului extern de scanare se aplica in continuare. Cheile private nu trebuie puse in codul public al site-ului.</p>
+    </div>
+  </main>
+
+  <div class="admin-report-modal" data-admin-report-modal hidden>
+    <div class="admin-report-backdrop" data-admin-close-report></div>
+    <section class="admin-report-card" role="dialog" aria-modal="true" aria-labelledby="admin-report-title" tabindex="-1">
+      <div class="admin-report-head"><div><p class="kicker">SWEAT STUDIOS / RAPORT</p><h2 id="admin-report-title" data-admin-report-title>Detalii scanare</h2></div><button class="button button-quiet button-small" type="button" data-admin-close-report>INCHIDE</button></div>
+      <div class="admin-report-body" data-admin-report-body></div>
+    </section>
+  </div>
+
+  <footer class="footer"><div class="wrap footer-inner"><strong>SWEAT ANTI-CHEAT</strong><span>POWERED BY SWEAT STUDIOS</span><a href="./dashboard.html">INAPOI LA PANOU</a></div></footer>
+</body>
+</html>
